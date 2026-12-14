@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Web | App Developer & Web Builder</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#09090b',
+                        darkCard: '#121216',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Animations & Glassmorphism Utilities -->
+    <style>
+        /* Subtle background grid pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+        
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(113, 113, 122, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(113, 113, 122, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-400 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute inset-0 bg-grid-pattern opacity-70 dark:opacity-100"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-500/20 dark:bg-indigo-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-cyan-500/20 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- =========================================================
+         1. STICKY NAVIGATION BAR
+    ========================================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkBg/80 border-b border-slate-200/80 dark:border-zinc-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Initials -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        <span id="nav-initials">YN</span>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">My First Web</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#about" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">About</a>
+                    <a href="#journey" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Journey</a>
+                    <a href="#skills" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls: Theme Toggle, Customize, Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Light/Dark Theme Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500/50 transition-all">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Customize Button -->
+                    <button id="open-customizer" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        <span>Customize</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-slate-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/60 dark:border-zinc-800/60">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/70">About</a>
+                    <a href="#journey" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/70">Journey</a>
+                    <a href="#skills" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/70">Skills</a>
+                    <a href="#projects" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/70">Projects</a>
+                    <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/70">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- =========================================================
+             2. HERO SECTION
+        ========================================================== -->
+        <section id="about" class="py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Intro Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 shadow-sm backdrop-blur-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+                        </span>
+                        <span id="hero-badge" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Building my first web presence</span>
+                    </div>
+
+                    <!-- Name & Headline -->
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                            Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">Your Name</span>
+                        </h1>
+                        <p id="hero-headline" class="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">
+                            App Developer &amp; Web Builder
+                        </p>
+                    </div>
+
+                    <!-- Bio -->
+                    <p id="hero-bio" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                        Crafting intuitive mobile applications and now expanding into modern web development. Passionate about clean interfaces, seamless user experiences, and turning ideas into real software.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all transform hover:-translate-y-0.5">
+                            Explore Projects
+                        </a>
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-zinc-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/50 dark:hover:border-cyan-500/50 transition-all">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Avatar Card -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Decorative Glow Behind Card -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-3xl blur-xl opacity-25 dark:opacity-35"></div>
+                        
+                        <!-- Glassmorphism Avatar Card -->
+                        <div class="relative rounded-3xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-zinc-800/80 p-8 shadow-2xl flex flex-col items-center text-center">
+                            <!-- Editable Initials Avatar -->
+                            <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 p-[2px] shadow-xl shadow-indigo-500/20 mb-5">
+                                <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
+                                    <span id="card-initials" class="text-4xl font-extrabold bg-gradient-to-br from-white to-slate-300 bg-clip-text text-transparent tracking-wider">YN</span>
+                                </div>
+                            </div>
+
+                            <h2 id="card-name" class="text-xl font-bold text-slate-900 dark:text-white">Your Name</h2>
+                            <p id="card-role" class="text-sm text-indigo-600 dark:text-cyan-400 font-medium mt-1">App Developer &amp; Web Builder</p>
+
+                            <!-- Quick Stats Row -->
+                            <div class="grid grid-cols-2 gap-3 w-full mt-6 pt-6 border-t border-slate-200/80 dark:border-zinc-800/80">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800/60">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Focus</div>
+                                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5">Apps &amp; Web</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800/60">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Status</div>
+                                    <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">Open to Build</div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Tech Stack Badge -->
+                            <div class="absolute -bottom-4 -right-3 sm:-right-5 px-4 py-2 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 shadow-xl flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Mobile + Web Stack</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. ABOUT & LEARNING JOURNEY SECTION
+        ========================================================== -->
+        <section id="journey" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-zinc-800/70 reveal">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">My Roadmap</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">The Learning Journey</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg">
+                    Bridging the gap between native mobile craftsmanship and the open web—one project at a time.
+                </p>
+            </div>
+
+            <!-- 2-Step Interactive Roadmap -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 relative">
+                <!-- Phase 1 Card -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 hover:border-indigo-500/50 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
+                            Phase 01 • Foundation
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Mastering App Development</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Started by building mobile experiences—focusing on clean UI design, intuitive navigation, structured app architecture, and solving real-world problems right in the user's pocket.
+                    </p>
+                    <ul class="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            Mobile UI &amp; Component Design
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            State Management &amp; API Integration
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2 Card -->
+                <div class="group relative rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 hover:border-cyan-500/50 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30">
+                            Phase 02 • Current Chapter
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Diving into Web Development</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Expanding my toolkit to the browser with HTML5, CSS3, JavaScript, and responsive design—bringing my ideas to any screen size, starting with this very website!
+                    </p>
+                    <ul class="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                            Modern Responsive Layouts &amp; Accessibility
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                            Interactive JavaScript &amp; Web Apps
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. SKILLS & TECH STACK SECTION
+        ========================================================== -->
+        <section id="skills" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-zinc-800/70 reveal">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">Capabilities</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills &amp; Tech Stack</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg">
+                    Technologies and core concepts I use to build apps and web experiences. You can customize these anytime.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- App Development Skills Card -->
+                <div class="rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">App Development</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Mobile-first engineering</p>
+                        </div>
+                    </div>
+                    <div id="skills-app-list" class="flex flex-wrap gap-2.5">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Web Development Skills Card -->
+                <div class="rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Development</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Modern browser experiences</p>
+                        </div>
+                    </div>
+                    <div id="skills-web-list" class="flex flex-wrap gap-2.5">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. FEATURED PROJECTS SECTION
+        ========================================================== -->
+        <section id="projects" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-zinc-800/70 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Featured Projects</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg">
+                        A showcase of my starting milestones across mobile apps and web development.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Responsive Grid of Project Cards -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. CONTACT SECTION
+        ========================================================== -->
+        <section id="contact" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-zinc-800/70 reveal">
+            <div class="rounded-3xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur-xl border border-slate-200/80 dark:border-zinc-800/80 p-6 sm:p-10 lg:p-12 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                    <!-- Left: Contact Info & Socials -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">Connect</span>
+                            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mt-2">Let's Build Together</h2>
+                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                                Have an app idea, a web project, or just want to say hello? Drop a message or connect with me on social platforms.
+                            </p>
+                        </div>
+
+                        <!-- Email Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200/80 dark:border-zinc-800/80 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                                <a id="contact-email-link" href="mailto:hello@yourname.dev" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-500 truncate block">
+                                    hello@yourname.dev
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="flex items-center gap-3 pt-2">
+                            <a id="social-github" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 hover:text-indigo-500 dark:hover:text-cyan-400 transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                            </a>
+                            <a id="social-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 hover:text-indigo-500 dark:hover:text-cyan-400 transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+                            </a>
+                            <a id="social-twitter" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" class="p-3 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 hover:text-indigo-500 dark:hover:text-cyan-400 transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Your Name</label>
+                                    <input type="text" id="sender-name" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Email Address</label>
+                                    <input type="email" id="sender-email" required placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="sender-message" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tell me about your project or idea..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-500/20 transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-zinc-800/80 py-8 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; <span id="footer-year"></span> <span id="footer-name" class="font-medium text-slate-700 dark:text-slate-300">Your Name</span>. Built with passion.</p>
+            <p class="text-xs">My First Web • App Developer expanding into Web</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         LIVE CUSTOMIZE DRAWER (SLIDE-OVER PANEL)
+    ========================================================== -->
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Drawer Panel -->
+    <aside id="customizer-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-zinc-800">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Customize Portfolio</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Changes update live &amp; save automatically</p>
+            </div>
+            <button id="close-customizer" aria-label="Close Editor" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-slate-400 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-8">
+            <!-- Profile Info -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Profile Details</h3>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Display Name</label>
+                        <input id="edit-name" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Initials</label>
+                        <input id="edit-initials" type="text" maxlength="3" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Role / Headline</label>
+                    <input id="edit-headline" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Bio</label>
+                    <textarea id="edit-bio" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Contact & Socials -->
+            <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Contact &amp; Socials</h3>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Email Address</label>
+                    <input id="edit-email" type="email" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">GitHub URL</label>
+                    <input id="edit-github" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">LinkedIn URL</label>
+                    <input id="edit-linkedin" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">X / Twitter URL</label>
+                    <input id="edit-twitter" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                </div>
+            </div>
+
+            <!-- Skills Manager -->
+            <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Skills</h3>
+                
+                <!-- App Skills -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">App Development Skills</label>
+                    <div class="flex gap-2 mb-2">
+                        <input id="new-app-skill" type="text" placeholder="Add skill (e.g. Flutter)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                        <button id="add-app-skill-btn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500">Add</button>
+                    </div>
+                    <div id="edit-app-skills-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Web Skills -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Web Development Skills</label>
+                    <div class="flex gap-2 mb-2">
+                        <input id="new-web-skill" type="text" placeholder="Add skill (e.g. React)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                        <button id="add-web-skill-btn" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-600 text-white text-xs font-semibold hover:bg-cyan-500">Add</button>
+                    </div>
+                    <div id="edit-web-skills-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Projects Manager -->
+            <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Projects</h3>
+                    <button id="add-project-btn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">+ Add Project</button>
+                </div>
+                <div id="edit-projects-list" class="space-y-3">
+                    <!-- Dynamically populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer: Reset to Default -->
+        <div class="p-4 border-t border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50 flex items-center justify-between gap-3">
+            <button id="reset-default-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all">
+                Reset to Default
+            </button>
+            <button id="done-customizer" type="button" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all">
+                Done
+            </button>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION
+    ========================================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200">
+            <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="toast-message" class="text-sm font-medium">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         APPLICATION JAVASCRIPT
+    ========================================================== -->
+    <script>
+        /**
+         * Default portfolio state tailored for an App Developer expanding into Web.
+         */
+        const STORAGE_KEY = 'my_first_web_portfolio_v1';
+        const THEME_KEY = 'my_first_web_theme';
+
+        const defaultState = {
+            name: "Your Name",
+            initials: "YN",
+            badge: "Building my first web presence",
+            headline: "App Developer & Web Builder",
+            bio: "Crafting intuitive mobile applications and now expanding into modern web development. Passionate about clean interfaces, seamless user experiences, and turning ideas into real software.",
+            email: "hello@yourname.dev",
+            socials: {
+                github: "https://github.com",
+                linkedin: "https://linkedin.com",
+                twitter: "https://x.com"
+            },
+            skills: {
+                app: ["Mobile UI", "App Architecture", "REST APIs", "State Management", "Cross-Platform"],
+                web: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Tailwind CSS"]
+            },
+            projects: [
+                {
+                    id: 1,
+                    title: "Personal Portfolio v1",
+                    category: "Web Development",
+                    description: "My very first website—a sleek, responsive developer portfolio built with modern HTML, Tailwind CSS, and interactive JavaScript.",
+                    tags: ["HTML5", "Tailwind", "JavaScript"],
+                    gradient: "from-indigo-500 to-cyan-500"
+                },
+                {
+                    id: 2,
+                    title: "Mobile App Project",
+                    category: "App Development",
+                    description: "A featured mobile application focused on clean UI, smooth navigation, and practical everyday problem-solving.",
+                    tags: ["Mobile UI", "State Management", "APIs"],
+                    gradient: "from-violet-500 to-fuchsia-500"
+                },
+                {
+                    id: 3,
+                    title: "Next Big Idea",
+                    category: "In Progress",
+                    description: "Currently architecting my next build that bridges mobile convenience with modern web accessibility.",
+                    tags: ["Architecture", "UI/UX", "Web + App"],
+                    gradient: "from-emerald-500 to-teal-500"
+                }
+            ]
+        };
+
+        let state = loadState();
+        let resetConfirmPending = false;
+
+        /**
+         * Safely loads state from localStorage with fallback to defaultState.
+         */
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (err) {
+                console.warn("Could not load saved portfolio data:", err);
+            }
+            return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        /**
+         * Safely persists current state to localStorage.
+         */
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                console.warn("Could not save portfolio data:", err);
+            }
+        }
+
+        /**
+         * Escapes HTML to prevent XSS when rendering user-edited strings.
+         */
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /**
+         * Displays a smooth toast notification.
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        /**
+         * Renders all dynamic portfolio sections from state.
+         */
+        function renderPortfolio() {
+            // Profile & Hero
+            document.getElementById('nav-initials').textContent = state.initials || 'YN';
+            document.getElementById('card-initials').textContent = state.initials || 'YN';
+            document.getElementById('hero-name').textContent = state.name || 'Your Name';
+            document.getElementById('card-name').textContent = state.name || 'Your Name';
+            document.getElementById('footer-name').textContent = state.name || 'Your Name';
+            document.getElementById('hero-headline').textContent = state.headline || 'App Developer & Web Builder';
+            document.getElementById('card-role').textContent = state.headline || 'App Developer & Web Builder';
+            document.getElementById('hero-bio').textContent = state.bio || '';
+
+            // Contact & Socials
+            const emailLink = document.getElementById('contact-email-link');
+            emailLink.textContent = state.email || 'hello@yourname.dev';
+            emailLink.href = `mailto:${state.email || 'hello@yourname.dev'}`;
+            document.getElementById('social-github').href = state.socials.github || '#';
+            document.getElementById('social-linkedin').href = state.socials.linkedin || '#';
+            document.getElementById('social-twitter').href = state.socials.twitter || '#';
+
+            // Skills: App Development
+            const appSkillsContainer = document.getElementById('skills-app-list');
+            appSkillsContainer.innerHTML = state.skills.app.map(skill => `
+                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/20 hover:scale-105 transition-transform cursor-default">
+                    ${escapeHTML(skill)}
+                </span>
+            `).join('');
+
+            // Skills: Web Development
+            const webSkillsContainer = document.getElementById('skills-web-list');
+            webSkillsContainer.innerHTML = state.skills.web.map(skill => `
+                <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-500/20 hover:scale-105 transition-transform cursor-default">
+                    ${escapeHTML(skill)}
+                </span>
+            `).join('');
+
+            // Projects Grid
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsGrid.innerHTML = state.projects.map(project => `
+                <article class="group rounded-3xl bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 overflow-hidden hover:border-indigo-500/50 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col">
+                    <!-- Gradient Header Banner -->
+                    <div class="h-36 bg-gradient-to-br ${project.gradient || 'from-indigo-500 to-cyan-500'} p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/15 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                        <span class="self-start px-3 py-1 rounded-full text-[11px] font-semibold bg-black/25 text-white backdrop-blur-md">
+                            ${escapeHTML(project.category)}
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Card Content -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                            ${escapeHTML(project.title)}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed flex-1">
+                            ${escapeHTML(project.description)}
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800/80">
+                            ${(project.tags || []).map(tag => `
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300">
+                                    ${escapeHTML(tag)}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * Populates the Customize Drawer inputs from current state.
+         */
+        function renderDrawerInputs() {
+            document.getElementById('edit-name').value = state.name;
+            document.getElementById('edit-initials').value = state.initials;
+            document.getElementById('edit-headline').value = state.headline;
+            document.getElementById('edit-bio').value = state.bio;
+            document.getElementById('edit-email').value = state.email;
+            document.getElementById('edit-github').value = state.socials.github;
+            document.getElementById('edit-linkedin').value = state.socials.linkedin;
+            document.getElementById('edit-twitter').value = state.socials.twitter;
+
+            // Render Removable App Skills
+            document.getElementById('edit-app-skills-list').innerHTML = state.skills.app.map((skill, idx) => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                    ${escapeHTML(skill)}
+                    <button type="button" onclick="removeSkill('app', ${idx})" class="hover:text-rose-500 ml-1">&times;</button>
+                </span>
+            `).join('');
+
+            // Render Removable Web Skills
+            document.getElementById('edit-web-skills-list').innerHTML = state.skills.web.map((skill, idx) => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                    ${escapeHTML(skill)}
+                    <button type="button" onclick="removeSkill('web', ${idx})" class="hover:text-rose-500 ml-1">&times;</button>
+                </span>
+            `).join('');
+
+            // Render Editable Projects List
+            document.getElementById('edit-projects-list').innerHTML = state.projects.map((proj, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${escapeHTML(proj.title)}" oninput="updateProjectField(${idx}, 'title', this.value)" placeholder="Project Title" class="flex-1 bg-transparent font-semibold text-sm text-slate-900 dark:text-white focus:outline-none border-b border-transparent focus:border-indigo-500">
+                        <button type="button" onclick="deleteProject(${idx})" class="text-xs text-rose-500 hover:text-rose-400 font-medium">Remove</button>
+                    </div>
+                    <input type="text" value="${escapeHTML(proj.category)}" oninput="updateProjectField(${idx}, 'category', this.value)" placeholder="Category (e.g. App Development)" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                    <textarea rows="2" oninput="updateProjectField(${idx}, 'description', this.value)" placeholder="Short description..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none">${escapeHTML(proj.description)}</textarea>
+                    <input type="text" value="${escapeHTML((proj.tags || []).join(', '))}" oninput="updateProjectTags(${idx}, this.value)" placeholder="Tags (comma separated)" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                </div>
+            `).join('');
+        }
+
+        // Global helpers for inline drawer event handlers
+        window.removeSkill = function(type, index) {
+            state.skills[type].splice(index, 1);
+            saveState();
+            renderPortfolio();
+            renderDrawerInputs();
+        };
+
+        window.updateProjectField = function(index, field, value) {
+            state.projects[index][field] = value;
+            saveState();
+            renderPortfolio();
+        };
+
+        window.updateProjectTags = function(index, value) {
+            state.projects[index].tags = value.split(',').map(t => t.trim()).filter(Boolean);
+            saveState();
+            renderPortfolio();
+        };
+
+        window.deleteProject = function(index) {
+            state.projects.splice(index, 1);
+            saveState();
+            renderPortfolio();
+            renderDrawerInputs();
+            showToast("Project removed");
+        };
+
+        /**
+         * Initializes Theme (Dark mode default) and Event Listeners.
+         */
+        function initApp() {
+            // Set current year in footer
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            // Load saved theme preference (default: dark)
+            try {
+                const savedTheme = localStorage.getItem(THEME_KEY);
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            // Theme Toggle Button
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+                } catch (e) {}
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Customizer Drawer Open/Close
+            const drawer = document.getElementById('customizer-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+
+            function openDrawer() {
+                renderDrawerInputs();
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                });
+            }
+
+            function closeDrawer() {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                resetConfirmPending = false;
+                document.getElementById('reset-default-btn').textContent = 'Reset to Default';
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+
+            document.getElementById('open-customizer').addEventListener('click', openDrawer);
+            document.getElementById('close-customizer').addEventListener('click', closeDrawer);
+            document.getElementById('done-customizer').addEventListener('click', closeDrawer);
+            backdrop.addEventListener('click', closeDrawer);
+
+            // Live Input Bindings
+            const bindInput = (id, callback) => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    callback(e.target.value);
+                    saveState();
+                    renderPortfolio();
+                });
+            };
+
+            bindInput('edit-name', val => state.name = val);
+            bindInput('edit-initials', val => state.initials = val.toUpperCase());
+            bindInput('edit-headline', val => state.headline = val);
+            bindInput('edit-bio', val => state.bio = val);
+            bindInput('edit-email', val => state.email = val);
+            bindInput('edit-github', val => state.socials.github = val);
+            bindInput('edit-linkedin', val => state.socials.linkedin = val);
+            bindInput('edit-twitter', val => state.socials.twitter = val);
+
+            // Add Skills Handlers
+            document.getElementById('add-app-skill-btn').addEventListener('click', () => {
+                const input = document.getElementById('new-app-skill');
+                const val = input.value.trim();
+                if (val) {
+                    state.skills.app.push(val);
+                    input.value = '';
+                    saveState();
+                    renderPortfolio();
+                    renderDrawerInputs();
+                }
+            });
+
+            document.getElementById('add-web-skill-btn').addEventListener('click', () => {
+                const input = document.getElementById('new-web-skill');
+                const val = input.value.trim();
+                if (val) {
+                    state.skills.web.push(val);
+                    input.value = '';
+                    saveState();
+                    renderPortfolio();
+                    renderDrawerInputs();
+                }
+            });
+
+            // Add New Project Handler
+            const gradients = [
+                "from-indigo-500 to-cyan-500",
+                "from-violet-500 to-fuchsia-500",
+                "from-emerald-500 to-teal-500",
+                "from-amber-500 to-orange-500"
+            ];
+            document.getElementById('add-project-btn').addEventListener('click', () => {
+                state.projects.push({
+                    id: Date.now(),
+                    title: "New Project",
+                    category: "Web / App",
+                    description: "Describe what you built and the problem it solves.",
+                    tags: ["New", "In Progress"],
+                    gradient: gradients[state.projects.length % gradients.length]
+                });
+                saveState();
+                renderPortfolio();
+                renderDrawerInputs();
+                showToast("New project added");
+            });
+
+            // Reset to Default (Two-click inline confirmation, no browser confirm())
+            const resetBtn = document.getElementById('reset-default-btn');
+            resetBtn.addEventListener('click', () => {
+                if (!resetConfirmPending) {
+                    resetConfirmPending = true;
+                    resetBtn.textContent = 'Click again to confirm';
+                    return;
+                }
+                state = JSON.parse(JSON.stringify(defaultState));
+                saveState();
+                renderPortfolio();
+                renderDrawerInputs();
+                resetConfirmPending = false;
+                resetBtn.textContent = 'Reset to Default';
+                showToast("Portfolio reset to default");
+            });
+
+            // Contact Form Submission
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                e.target.reset();
+                showToast(`Thanks ${name || 'there'}! Your message has been sent.`);
+            });
+
+            // Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Initial Render
+            renderPortfolio();
+        }
+
+        // Start app when DOM is ready
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
